@@ -1,0 +1,16 @@
+# 1863. Sum of All Subset XOR Totals
+
+class Solution {
+    public int subsetXORSum(int[] nums) {
+        return findxor(nums,0,0);
+
+    }
+    private int findxor(int[] nums,int index,int xor){
+        if(index==nums.length){
+            return xor;
+        }
+        int inc=findxor(nums,index+1,xor^nums[index]);
+        int exc=findxor(nums,index+1,xor);
+        return inc+exc;
+    }
+}
