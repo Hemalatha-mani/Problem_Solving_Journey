@@ -1,0 +1,17 @@
+# 3838. Weighted Word Mapping
+
+class Solution {
+    public String mapWordWeights(String[] words, int[] weights) {
+        StringBuilder r=new StringBuilder();
+        for(String w:words){
+            int sum=0;
+            for(char ch:w.toCharArray()){
+                sum=sum+weights[ch-'a'];
+            }
+            int rem=sum%26;
+            char c=(char)('z'-rem);
+            r.append(c);
+        }
+        return r.toString();
+    }
+}
