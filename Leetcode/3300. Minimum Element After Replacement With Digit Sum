@@ -1,0 +1,17 @@
+# 3300. Minimum Element After Replacement With Digit Sum
+
+class Solution {
+    public int minElement(int[] nums) {
+        int min=Integer.MAX_VALUE;
+        for(int x:nums){
+            int sum=0;
+            while(x!=0){
+                int d=x%10;
+                sum+=d;
+                x=x/10;
+            }
+            min=Math.min(min,sum);
+        }
+        return min;
+    }
+}
