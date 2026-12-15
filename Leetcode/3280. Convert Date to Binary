@@ -1,0 +1,12 @@
+# 3280. Convert Date to Binary
+
+class Solution {
+    public String convertDateToBinary(String date) {
+        String a[]=date.split("-");
+        int y=Integer.parseInt(a[0]);
+        int m=Integer.parseInt(a[1]);
+        int d=Integer.parseInt(a[2]);
+        return Integer.toBinaryString(y)+"-"+Integer.toBinaryString(m)+"-"+Integer.toBinaryString(d);
+        
+    }
+}
