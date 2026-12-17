@@ -1,0 +1,24 @@
+# 3541. Find Most Frequent Vowel and Consonant
+class Solution {
+    public int maxFreqSum(String s) {
+        int vf=0;
+        int cf=0;
+        char a[]=s.toCharArray();
+        HashMap<Character,Integer> map=new HashMap<>();
+        for(char x:a){
+            map.put(x,map.getOrDefault(x,0)+1);
+        }
+        String v="aeiou";
+        String c="qwrtypsdfghjklzxcvbnm";
+        for(char x:map.keySet()){
+            if(v.indexOf(x)!=-1 && vf<map.get(x)){
+                vf=map.get(x);
+
+            }
+            else if(c.indexOf(x)!=-1 && cf<map.get(x)){
+                cf=map.get(x);
+            }
+        }
+        return vf+cf;
+    }
+}
