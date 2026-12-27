@@ -1,0 +1,19 @@
+# 3895. Count Digit Appearances
+class Solution {
+    public int countDigitOccurrences(int[] nums, int digit) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int x:nums){
+            while(x!=0){
+                int d=x%10;
+                map.put(d,map.getOrDefault(d,0)+1);
+                x=x/10;
+            }
+        }
+        for(int a:map.keySet()){
+            if(a==digit){
+                return map.get(a);
+            }
+        }
+        return 0;
+    }
+}
