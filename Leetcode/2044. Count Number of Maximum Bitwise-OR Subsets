@@ -1,0 +1,25 @@
+# 2044. Count Number of Maximum Bitwise-OR Subsets
+
+class Solution {
+    int maxor=0;
+    int count=0;
+    public int countMaxOrSubsets(int[] nums) {
+        for(int n:nums){
+            maxor|=n;
+        }
+        backtrack(nums,0,0);
+        return count;
+
+        
+    }
+    void backtrack(int[] nums,int index,int curror){
+        if(index==nums.length){
+            if(curror==maxor){
+                count++;
+            }
+            return;
+        }
+        backtrack(nums,index+1,curror|nums[index]);
+        backtrack(nums,index+1,curror);
+    }
+}
